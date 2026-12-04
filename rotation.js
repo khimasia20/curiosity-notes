@@ -1,5 +1,30 @@
 const rotation = document.querySelector('#rotation');
 
+function connectCarousel(carousel) {
+  const list = carousel.querySelector('ol');
+  const buttons = [...carousel.querySelectorAll('[data-direction]')];
+
+  function updateArrows() {
+    const remaining = list.scrollWidth - list.clientWidth - list.scrollLeft;
+    buttons[0].disabled = list.scrollLeft <= 1;
+    buttons[1].disabled = remaining <= 1;
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const tiles = list.children;
+      if (tiles.length < 2) return;
+      const step = tiles[1].offsetLeft - tiles[0].offsetLeft;
+      list.scrollBy({
+        left: step * Number(button.dataset.direction),
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      });
+    });
+  }
+  list.addEventListener('scroll', updateArrows, { passive: true });
+  new ResizeObserver(updateArrows).observe(list);
+}
+
 function ratingStars(rating) {
   const stars = document.createElement('span');
   stars.className = 'rotation-stars';
@@ -75,15 +100,16 @@ async function refreshRotation() {
 
   for (const card of cards) {
     const status = card.querySelector('[role="status"]');
-    const list = card.querySelector('ol');
+    const carousel = card.querySelector('.rotation-carousel');
+    const list = carousel.querySelector('ol');
     const feed = feeds?.[card.dataset.feed];
-    const items = Array.isArray(feed) ? feed.slice(0, 4) : [];
-    list.replaceChildren();
-    list.hidden = !items.length;
-    status.hidden = !list.hidden;
+    const items = Array.isArray(feed) ? feed.slice(0, 10) : [];
+    list.replaceChildren(...items.map(item => rotationTile(item, card.dataset.feed === 'films')));
+    carousel.hidden = !items.length;
+    status.hidden = !carousel.hidden;
     status.textContent = Array.isArray(feed) ? 'No recent activity yet.' : 'Activity is temporarily unavailable.';
-    list.append(...items.map(item => rotationTile(item, card.dataset.feed === 'films')));
   }
 }
 
+rotation.querySelectorAll('.rotation-carousel').forEach(connectCarousel);
 window.addEventListener('pageshow', refreshRotation);

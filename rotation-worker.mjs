@@ -1,6 +1,6 @@
 const FILMS = 'https://letterboxd.com/khimasia_/rss/';
-const TOP_ALBUMS = 'https://api.stats.fm/api/v1/users/31inkfp72xvozh2pk7wntg5ptwtm/top/albums?range=weeks&limit=4';
-const LIMIT = 4;
+const LIMIT = 10;
+const TOP_ALBUMS = `https://api.stats.fm/api/v1/users/31inkfp72xvozh2pk7wntg5ptwtm/top/albums?range=weeks&limit=${LIMIT}`;
 
 function field(xml, tag) {
   const raw = xml.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`))?.[1]?.trim() ?? '';

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A personal notebook about film, music, and coffee.">
   <title>Curiosity Notes</title>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body id="top">
   <header class="site-header wrap">
@@ -45,13 +45,21 @@
         <div class="rotation-card" data-feed="films">
           <h3>Recently watched</h3>
           <p role="status">Recent films are unavailable here.</p>
-          <ol hidden></ol>
+          <div class="rotation-carousel" hidden>
+            <button class="rotation-arrow" type="button" data-direction="-1" aria-label="Scroll movies left" aria-controls="rotation-films" disabled>‹</button>
+            <ol id="rotation-films" aria-label="Recently watched films" tabindex="0"></ol>
+            <button class="rotation-arrow" type="button" data-direction="1" aria-label="Scroll movies right" aria-controls="rotation-films" disabled>›</button>
+          </div>
           <a href="https://letterboxd.com/khimasia_/diary/">View Letterboxd diary</a>
         </div>
         <div class="rotation-card" data-feed="albums">
           <h3>Top albums · Last 4 weeks</h3>
           <p role="status">Recent albums are unavailable here.</p>
-          <ol hidden></ol>
+          <div class="rotation-carousel" hidden>
+            <button class="rotation-arrow" type="button" data-direction="-1" aria-label="Scroll albums left" aria-controls="rotation-albums" disabled>‹</button>
+            <ol id="rotation-albums" aria-label="Top albums" tabindex="0"></ol>
+            <button class="rotation-arrow" type="button" data-direction="1" aria-label="Scroll albums right" aria-controls="rotation-albums" disabled>›</button>
+          </div>
           <a href="https://stats.fm/31inkfp72xvozh2pk7wntg5ptwtm">View stats.fm profile</a>
         </div>
       </div>
@@ -93,6 +101,6 @@
     window.addEventListener('hashchange', openLinkedNote);
     openLinkedNote();
   </script>
-  <script src="rotation.js?v=2" defer></script>
+  <script src="rotation.js?v=3" defer></script>
 </body>
 </html>

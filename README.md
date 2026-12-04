@@ -22,4 +22,4 @@ A static personal site for GitHub Pages. Open `index.html` in any browser to pre
 
 From this directory, run `npx wrangler login`, then `npx wrangler deploy`. Set `data-endpoint` on the `rotation` section in `index.html` to the Worker URL printed by Wrangler and republish the page. GitHub Pages serves the HTML and JavaScript, and the Worker reads the feeds on each page visit. No Spotify credentials are used.
 
-The film row reads the four latest dated diary entries, posters, and ratings from the Letterboxd RSS feed. The album row shows the top four albums and covers in the order stats.fm ranks them for the past four weeks. If either feed is empty or unavailable, its source profile link stays visible.
+The film row reads the ten latest dated diary entries, posters, and ratings from the Letterboxd RSS feed. The album row shows the top ten albums and covers in the order stats.fm ranks them for the past four weeks. Each row scrolls horizontally with the arrow buttons or native scrolling. If either feed is empty or unavailable, its source profile link stays visible.
