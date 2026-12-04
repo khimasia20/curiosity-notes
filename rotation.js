@@ -1,5 +1,58 @@
 const rotation = document.querySelector('#rotation');
 
+function ratingStars(rating) {
+  const stars = document.createElement('span');
+  stars.className = 'rotation-stars';
+  stars.setAttribute('role', 'img');
+  stars.setAttribute('aria-label', `${rating} out of 5 stars`);
+  stars.textContent = '★★★★★';
+  stars.style.setProperty('--fill', `${rating * 20}%`);
+  return stars;
+}
+
+function rotationTile(item, isFilm) {
+  const row = document.createElement('li');
+  const tile = document.createElement(item.url ? 'a' : 'div');
+  tile.className = 'rotation-tile';
+  if (item.url) tile.href = item.url;
+
+  const artwork = document.createElement('div');
+  artwork.className = 'rotation-artwork';
+  if (item.image) {
+    const image = document.createElement('img');
+    image.alt = '';
+    image.src = item.image;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.addEventListener('error', () => image.remove(), { once: true });
+    artwork.append(image);
+  }
+  tile.append(artwork);
+
+  if (isFilm) {
+    if (Number.isFinite(item.rating)) {
+      tile.append(ratingStars(item.rating));
+    } else {
+      const unrated = document.createElement('span');
+      unrated.className = 'rotation-meta';
+      unrated.textContent = 'Unrated';
+      tile.append(unrated);
+    }
+  }
+
+  const title = document.createElement('strong');
+  title.textContent = item.title;
+  tile.append(title);
+  if (item.subtitle) {
+    const subtitle = document.createElement('span');
+    subtitle.className = 'rotation-meta';
+    subtitle.textContent = item.subtitle;
+    tile.append(subtitle);
+  }
+  row.append(tile);
+  return row;
+}
+
 async function refreshRotation() {
   if (!rotation.dataset.endpoint) return;
 
@@ -23,16 +76,13 @@ async function refreshRotation() {
   for (const card of cards) {
     const status = card.querySelector('[role="status"]');
     const list = card.querySelector('ol');
-    const items = feeds?.[card.dataset.feed];
+    const feed = feeds?.[card.dataset.feed];
+    const items = Array.isArray(feed) ? feed.slice(0, 4) : [];
     list.replaceChildren();
-    list.hidden = !items?.length;
+    list.hidden = !items.length;
     status.hidden = !list.hidden;
-    status.textContent = Array.isArray(items) ? 'No recent activity yet.' : 'Activity is temporarily unavailable.';
-    for (const { title } of items?.slice(0, 4) ?? []) {
-      const row = document.createElement('li');
-      row.textContent = title;
-      list.append(row);
-    }
+    status.textContent = Array.isArray(feed) ? 'No recent activity yet.' : 'Activity is temporarily unavailable.';
+    list.append(...items.map(item => rotationTile(item, card.dataset.feed === 'films')));
   }
 }
 
