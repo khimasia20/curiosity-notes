@@ -7,7 +7,7 @@ Use this file for design feedback from Preet, Claude, and Codex. Record what you
 - Curiosity Notes is a personal notebook about film, music, and coffee. The live rotation is the main reason to revisit the site. The notebook is where original writing belongs.
 - The hero links to In rotation. Newsreader is hosted with the site and used for headings, with system fonts for body copy. Cream and green remain the base colors, with the warm brown from rating stars used on focused and hovered rotation controls.
 - The two rotation rows are equally wide. Movies use 2:3 posters, ratings beneath the art, and links to the main Letterboxd film pages. Albums use square covers and direct Spotify album links when verified. The source ranking is stats.fm’s past four weeks.
-- Both rows loop in either direction. Keep the centered, circle-free arrows, hidden scrollbars, keyboard focus, and native swipe. The buttons have 44 px square targets. The repeated cards used for wrapping stay out of the tab order and accessibility tree.
+- Both rows loop in either direction. Keep the circle-free arrows centered on the artwork itself, independent of the ratings and captions below. Preserve the hidden scrollbars, keyboard focus, native swipe, and 44 px square button targets. The repeated cards used for wrapping stay out of the tab order and accessibility tree.
 - Loading placeholders keep the artwork space open. Each feed has its own empty or failure message and a link to its source. Card titles use up to two lines, with the full title kept in the link text. Artwork is decorative when its title already names the card.
 
 ## Open questions
