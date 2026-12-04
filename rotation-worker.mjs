@@ -1,6 +1,13 @@
 const FILMS = 'https://letterboxd.com/khimasia_/rss/';
 const LIMIT = 10;
 const TOP_ALBUMS = `https://api.stats.fm/api/v1/users/31inkfp72xvozh2pk7wntg5ptwtm/top/albums?range=weeks&limit=${LIMIT}`;
+// Verified Spotify editions for releases whose stats.fm records omit a Spotify ID.
+const SPOTIFY_ALBUM_IDS = {
+  2320513: '6NZdnTrKIwCP2AgKtyWbaE', // Holy Roller
+  63834549: '3M5cmrMP6IkqcrpHKOwO6e', // CTRL ESCAPE
+  69779799: '3eHX7aYtV7VxxSZmWBEKPA', // Dream Fatigue
+  70299304: '6xpcVVjSc8kUuddtdJtiY0', // HEELMATIC
+};
 
 function field(xml, tag) {
   const raw = xml.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`))?.[1]?.trim() ?? '';
@@ -21,6 +28,18 @@ function httpsUrl(value) {
   return typeof value === 'string' && value.startsWith('https://') ? value : null;
 }
 
+function letterboxdFilmUrl(link) {
+  const slug = link.match(/^https:\/\/(?:www\.)?letterboxd\.com\/(?:[^/]+\/)?film\/([a-z0-9-]+)(?:\/|$)/i)?.[1];
+  return slug ? `https://letterboxd.com/film/${slug}/` : null;
+}
+
+function spotifyAlbumUrl(album) {
+  const catalogIds = album.externalIds?.spotify;
+  const spotifyId = (Array.isArray(catalogIds) ? catalogIds.find(id => /^[a-zA-Z0-9]{22}$/.test(id)) : null)
+    ?? SPOTIFY_ALBUM_IDS[album.id];
+  return spotifyId ? `https://open.spotify.com/album/${spotifyId}` : null;
+}
+
 function filmEntry(item) {
   const description = field(item, 'description');
   const image = description.match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i)?.[1];
@@ -31,7 +50,7 @@ function filmEntry(item) {
     watched: field(item, 'letterboxd:watchedDate'),
     image: image ? httpsUrl(decodeEntities(image)) : null,
     rating: rating >= 0.5 && rating <= 5 ? rating : null,
-    url: httpsUrl(field(item, 'link')),
+    url: letterboxdFilmUrl(field(item, 'link')),
   };
 }
 
@@ -58,7 +77,7 @@ async function loadAlbums() {
     title: album.name,
     subtitle: (album.artists ?? []).map(artist => artist.name).filter(Boolean).join(', '),
     image: httpsUrl(album.image),
-    url: Number.isSafeInteger(album.id) ? `https://stats.fm/album/${album.id}` : null,
+    url: spotifyAlbumUrl(album),
   }));
 }
 
