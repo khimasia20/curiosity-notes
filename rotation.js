@@ -3,26 +3,59 @@ const rotation = document.querySelector('#rotation');
 function connectCarousel(carousel) {
   const list = carousel.querySelector('ol');
   const buttons = [...carousel.querySelectorAll('[data-direction]')];
+  let itemCount = 0;
+  let settleTimer;
 
-  function updateArrows() {
-    const remaining = list.scrollWidth - list.clientWidth - list.scrollLeft;
-    buttons[0].disabled = list.scrollLeft <= 1;
-    buttons[1].disabled = remaining <= 1;
+  function offsetBetween(first, second) {
+    return list.children[second].getBoundingClientRect().left - list.children[first].getBoundingClientRect().left;
+  }
+
+  function recenter() {
+    if (itemCount < 2 || carousel.hidden) return;
+    const period = offsetBetween(0, itemCount);
+    if (period <= 0) return;
+    const left = list.scrollLeft;
+    // The copies look identical, so move back to the matching spot in the middle set.
+    if (left < period - 1 || left >= 2 * period - 1) {
+      const middle = ((left + 1) % period) + period - 1;
+      list.scrollTo({ left: middle, behavior: 'instant' });
+    }
   }
 
   for (const button of buttons) {
     button.addEventListener('click', () => {
-      const tiles = list.children;
-      if (tiles.length < 2) return;
-      const step = tiles[1].offsetLeft - tiles[0].offsetLeft;
+      if (itemCount < 2) return;
+      recenter();
       list.scrollBy({
-        left: step * Number(button.dataset.direction),
+        left: offsetBetween(0, 1) * Number(button.dataset.direction),
         behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
       });
     });
   }
-  list.addEventListener('scroll', updateArrows, { passive: true });
-  new ResizeObserver(updateArrows).observe(list);
+  list.addEventListener('scroll', () => {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(recenter, 150);
+  }, { passive: true });
+
+  return function setItems(items, isFilm) {
+    clearTimeout(settleTimer);
+    itemCount = items.length;
+    const tiles = items.map(item => rotationTile(item, isFilm));
+    if (itemCount > 1) {
+      const copyTiles = () => items.map(item => {
+        const tile = rotationTile(item, isFilm);
+        tile.setAttribute('aria-hidden', 'true');
+        if (item.url) tile.firstElementChild.tabIndex = -1;
+        return tile;
+      });
+      list.replaceChildren(...copyTiles(), ...tiles, ...copyTiles());
+    } else {
+      list.replaceChildren(...tiles);
+    }
+    carousel.hidden = itemCount === 0;
+    for (const button of buttons) button.disabled = itemCount < 2;
+    list.scrollTo({ left: itemCount > 1 ? offsetBetween(0, itemCount) : 0, behavior: 'instant' });
+  };
 }
 
 function ratingStars(rating) {
@@ -101,15 +134,13 @@ async function refreshRotation() {
   for (const card of cards) {
     const status = card.querySelector('[role="status"]');
     const carousel = card.querySelector('.rotation-carousel');
-    const list = carousel.querySelector('ol');
     const feed = feeds?.[card.dataset.feed];
     const items = Array.isArray(feed) ? feed.slice(0, 10) : [];
-    list.replaceChildren(...items.map(item => rotationTile(item, card.dataset.feed === 'films')));
-    carousel.hidden = !items.length;
+    renderCarousels.get(carousel)(items, card.dataset.feed === 'films');
     status.hidden = !carousel.hidden;
     status.textContent = Array.isArray(feed) ? 'No recent activity yet.' : 'Activity is temporarily unavailable.';
   }
 }
 
-rotation.querySelectorAll('.rotation-carousel').forEach(connectCarousel);
+const renderCarousels = new Map([...rotation.querySelectorAll('.rotation-carousel')].map(carousel => [carousel, connectCarousel(carousel)]));
 window.addEventListener('pageshow', refreshRotation);
