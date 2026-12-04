@@ -2,6 +2,8 @@
 
 A static personal site for GitHub Pages. Open `index.html` in any browser to preview it. There are no dependencies or build commands.
 
+See [UI and usability notes](UI-NOTES.md) for design decisions, open questions, and the shared review log.
+
 ## Make it yours
 
 - Edit the title, opening paragraph, and About section in `index.html`.

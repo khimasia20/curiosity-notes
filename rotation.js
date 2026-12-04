@@ -116,8 +116,21 @@ async function refreshRotation() {
 
   const cards = [...rotation.querySelectorAll('[data-feed]')];
   for (const card of cards) {
-    card.querySelector('[role="status"]').textContent = 'Loading…';
-    card.querySelector('[role="status"]').hidden = false;
+    if (!card.querySelector('.rotation-carousel').hidden) continue;
+    const skeleton = card.querySelector('.rotation-skeleton');
+    const status = card.querySelector('[role="status"]');
+    skeleton.replaceChildren(...Array.from({ length: 4 }, () => {
+      const placeholder = document.createElement('div');
+      placeholder.className = 'rotation-placeholder';
+      const artwork = document.createElement('div');
+      artwork.className = 'rotation-artwork';
+      placeholder.append(artwork);
+      return placeholder;
+    }));
+    card.setAttribute('data-loading', '');
+    skeleton.hidden = false;
+    status.hidden = false;
+    status.textContent = card.dataset.feed === 'films' ? 'Loading recent films…' : 'Loading top albums…';
   }
 
   let feeds;
@@ -136,9 +149,16 @@ async function refreshRotation() {
     const carousel = card.querySelector('.rotation-carousel');
     const feed = feeds?.[card.dataset.feed];
     const items = Array.isArray(feed) ? feed.slice(0, 10) : [];
+    if (!Array.isArray(feed) && !carousel.hidden) continue;
     renderCarousels.get(carousel)(items, card.dataset.feed === 'films');
+    card.querySelector('.rotation-skeleton').hidden = true;
     status.hidden = !carousel.hidden;
-    status.textContent = Array.isArray(feed) ? 'No recent activity yet.' : 'Activity is temporarily unavailable.';
+    card.removeAttribute('data-loading');
+    if (!status.hidden) {
+      status.textContent = card.dataset.feed === 'films'
+        ? (Array.isArray(feed) ? 'No recent films in the diary yet.' : 'Recent films couldn’t load. You can still visit the diary below.')
+        : (Array.isArray(feed) ? 'No albums ranked in the past four weeks yet.' : 'Top albums couldn’t load. You can still visit the profile below.');
+    }
   }
 }
 

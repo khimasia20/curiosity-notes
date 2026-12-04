@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A personal notebook about film, music, and coffee.">
   <title>Curiosity Notes</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body id="top">
   <header class="site-header wrap">
@@ -23,7 +23,7 @@
       <div>
         <h1 id="intro-title">Film, music,<br><em>and coffee.</em></h1>
         <p>A personal notebook for scenes that stick, records worth another listen, and what goes into a good cup.</p>
-        <a class="button" href="#notes">Explore the notes</a>
+        <a class="button" href="#rotation">See what’s in rotation</a>
       </div>
       <div class="notebook" aria-hidden="true"><div class="paper"><span>watch closely.</span><span>listen again.</span><span>brew slowly.</span></div></div>
     </section>
@@ -44,23 +44,25 @@
       <div class="rotation-grid">
         <div class="rotation-card" data-feed="films">
           <h3>Recently watched</h3>
-          <p role="status">Recent films are unavailable here.</p>
+          <p role="status">Recent films couldn’t load. You can still visit the diary below.</p>
+          <div class="rotation-skeleton" hidden aria-hidden="true"></div>
           <div class="rotation-carousel" hidden>
             <button class="rotation-arrow" type="button" data-direction="-1" aria-label="Scroll movies left" aria-controls="rotation-films" disabled>‹</button>
             <ol id="rotation-films" aria-label="Recently watched films" tabindex="0"></ol>
             <button class="rotation-arrow" type="button" data-direction="1" aria-label="Scroll movies right" aria-controls="rotation-films" disabled>›</button>
           </div>
-          <a href="https://letterboxd.com/khimasia_/diary/">View Letterboxd diary</a>
+          <a class="rotation-source" href="https://letterboxd.com/khimasia_/diary/">View Letterboxd diary</a>
         </div>
         <div class="rotation-card" data-feed="albums">
           <h3>Top albums · Last 4 weeks</h3>
-          <p role="status">Recent albums are unavailable here.</p>
+          <p role="status">Top albums couldn’t load. You can still visit the profile below.</p>
+          <div class="rotation-skeleton" hidden aria-hidden="true"></div>
           <div class="rotation-carousel" hidden>
             <button class="rotation-arrow" type="button" data-direction="-1" aria-label="Scroll albums left" aria-controls="rotation-albums" disabled>‹</button>
             <ol id="rotation-albums" aria-label="Top albums" tabindex="0"></ol>
             <button class="rotation-arrow" type="button" data-direction="1" aria-label="Scroll albums right" aria-controls="rotation-albums" disabled>›</button>
           </div>
-          <a href="https://stats.fm/31inkfp72xvozh2pk7wntg5ptwtm">View stats.fm profile</a>
+          <a class="rotation-source" href="https://stats.fm/31inkfp72xvozh2pk7wntg5ptwtm">View stats.fm profile</a>
         </div>
       </div>
     </section>
@@ -101,6 +103,6 @@
     window.addEventListener('hashchange', openLinkedNote);
     openLinkedNote();
   </script>
-  <script src="rotation.js?v=4" defer></script>
+  <script src="rotation.js?v=5" defer></script>
 </body>
 </html>
