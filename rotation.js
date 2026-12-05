@@ -119,12 +119,43 @@ function rotationTile(item, isFilm) {
   return row;
 }
 
+function connectRotationCard(card) {
+  const carousel = card.querySelector('.rotation-carousel');
+  const browse = card.querySelector('.rotation-browse');
+  const toggle = card.querySelector('.rotation-view');
+  const isFilm = card.dataset.feed === 'films';
+  const category = isFilm ? 'films' : 'albums';
+  const renderCarousel = connectCarousel(carousel);
+  let items = [];
+
+  function showBrowse(show) {
+    browse.replaceChildren(...(show ? items.map(item => rotationTile(item, isFilm)) : []));
+    browse.hidden = !show;
+    carousel.hidden = show || !items.length;
+    toggle.hidden = items.length <= 4;
+    toggle.setAttribute('aria-expanded', String(show));
+    toggle.textContent = show ? 'Carousel view' : `See all ${items.length}`;
+    toggle.setAttribute('aria-label', show ? `Carousel view for ${category}` : `See all ${items.length} ${category}`);
+  }
+
+  toggle.addEventListener('click', () => showBrowse(browse.hidden));
+  return newItems => {
+    items = newItems;
+    const keepBrowseOpen = !browse.hidden && items.length > 4;
+    renderCarousel(items, isFilm);
+    showBrowse(keepBrowseOpen);
+  };
+}
+
+function hasVisibleCards(card) {
+  return !!card.querySelector('.rotation-carousel:not([hidden]), .rotation-browse:not([hidden])');
+}
+
 async function refreshRotation() {
   if (!rotation.dataset.endpoint) return;
 
-  const cards = [...rotation.querySelectorAll('[data-feed]')];
-  for (const card of cards) {
-    if (!card.querySelector('.rotation-carousel').hidden) continue;
+  for (const card of renderCards.keys()) {
+    if (hasVisibleCards(card)) continue;
     const skeleton = card.querySelector('.rotation-skeleton');
     const status = card.querySelector('[role="status"]');
     skeleton.replaceChildren(...Array.from({ length: 4 }, () => {
@@ -152,15 +183,14 @@ async function refreshRotation() {
     // The profile links remain available if the feed cannot be loaded.
   }
 
-  for (const card of cards) {
+  for (const [card, render] of renderCards) {
     const status = card.querySelector('[role="status"]');
-    const carousel = card.querySelector('.rotation-carousel');
     const feed = feeds?.[card.dataset.feed];
     const items = Array.isArray(feed) ? feed.slice(0, 10) : [];
-    if (!Array.isArray(feed) && !carousel.hidden) continue;
-    renderCarousels.get(carousel)(items, card.dataset.feed === 'films');
+    if (!Array.isArray(feed) && hasVisibleCards(card)) continue;
+    render(items);
     card.querySelector('.rotation-skeleton').hidden = true;
-    status.hidden = !carousel.hidden;
+    status.hidden = items.length > 0;
     card.removeAttribute('data-loading');
     if (!status.hidden) {
       status.textContent = card.dataset.feed === 'films'
@@ -170,5 +200,5 @@ async function refreshRotation() {
   }
 }
 
-const renderCarousels = new Map([...rotation.querySelectorAll('.rotation-carousel')].map(carousel => [carousel, connectCarousel(carousel)]));
+const renderCards = new Map([...rotation.querySelectorAll('[data-feed]')].map(card => [card, connectRotationCard(card)]));
 window.addEventListener('pageshow', refreshRotation);

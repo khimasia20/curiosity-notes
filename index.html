@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A personal notebook about film, music, and coffee.">
   <title>Curiosity Notes</title>
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body id="top">
   <header class="site-header wrap">
     <a class="wordmark" href="#top">Curiosity Notes</a>
     <nav aria-label="Main navigation">
-      <a class="nav-feature" href="#rotation">Amusements</a>
+      <a class="nav-feature" href="#rotation">Current Amusements</a>
       <a href="#interests">Interests</a>
       <a href="#notes">Notes</a>
       <a href="#about">About</a>
@@ -23,7 +23,7 @@
       <div>
         <h1 id="intro-title">Film, music,<br><em>and coffee.</em></h1>
         <p>A personal notebook for scenes that stick, records worth another listen, and what goes into a good cup.</p>
-        <a class="button" href="#rotation">See what I’m into</a>
+        <a class="button" href="#rotation">Current Amusements</a>
       </div>
       <div class="notebook" aria-hidden="true"><div class="paper"><span>watch closely.</span><span>listen again.</span><span>brew slowly.</span></div></div>
     </section>
@@ -32,7 +32,10 @@
       <div class="section-heading"><h2 id="rotation-title">Current Amusements</h2></div>
       <div class="rotation-grid">
         <div class="rotation-card" data-feed="films">
-          <h3>Recently watched</h3>
+          <div class="rotation-row-heading">
+            <h3 id="recent-films-title">Recently watched</h3>
+            <button class="rotation-view" type="button" aria-controls="browse-films" aria-expanded="false" hidden></button>
+          </div>
           <p role="status">Recent films couldn’t load. You can still visit the diary below.</p>
           <div class="rotation-skeleton" hidden aria-hidden="true"></div>
           <div class="rotation-carousel" hidden>
@@ -40,10 +43,14 @@
             <ol id="rotation-films" aria-label="Recently watched films" tabindex="0"></ol>
             <button class="rotation-arrow" type="button" data-direction="1" aria-label="Scroll movies right" aria-controls="rotation-films" disabled></button>
           </div>
+          <ol class="rotation-browse" id="browse-films" aria-labelledby="recent-films-title" role="list" hidden></ol>
           <a class="rotation-source" href="https://letterboxd.com/khimasia_/diary/">View Letterboxd diary <span aria-hidden="true">↗</span></a>
         </div>
         <div class="rotation-card" data-feed="albums">
-          <h3>Top albums · Last 4 weeks</h3>
+          <div class="rotation-row-heading">
+            <h3 id="top-albums-title">Top albums · Last 4 weeks</h3>
+            <button class="rotation-view" type="button" aria-controls="browse-albums" aria-expanded="false" hidden></button>
+          </div>
           <p role="status">Top albums couldn’t load. You can still visit the profile below.</p>
           <div class="rotation-skeleton" hidden aria-hidden="true"></div>
           <div class="rotation-carousel" hidden>
@@ -51,6 +58,7 @@
             <ol id="rotation-albums" aria-label="Top albums" tabindex="0"></ol>
             <button class="rotation-arrow" type="button" data-direction="1" aria-label="Scroll albums right" aria-controls="rotation-albums" disabled></button>
           </div>
+          <ol class="rotation-browse" id="browse-albums" aria-labelledby="top-albums-title" role="list" hidden></ol>
           <a class="rotation-source" href="https://stats.fm/31inkfp72xvozh2pk7wntg5ptwtm">View stats.fm profile <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -66,25 +74,24 @@
     </section>
 
     <section class="section" id="notes" aria-labelledby="notes-title">
-      <div class="section-heading"><h2 id="notes-title">Notebook</h2><p>Sample posts</p></div>
-      <!-- Copy a details block to add a post. Give it a unique id. -->
+      <div class="section-heading"><h2 id="notes-title">Notebook</h2></div>
       <details id="film" open>
-        <summary><span class="label">Film</span><span class="note-title">What changes when a scene goes quiet?</span></summary>
-        <p>Rewatch a scene where the score drops out. A refrigerator hum or a chair scraping the floor might suddenly carry the tension. Notice what you expect to happen in that silence and how long the film makes you wait.</p>
+        <summary><span class="note-heading"><span class="label">Film</span><span class="note-title">Film reviews and diary</span></span></summary>
+        <p>When I’ve written about a film in Current Amusements, the My Review button opens that entry. <a href="https://letterboxd.com/khimasia_/reviews/">Browse all my Letterboxd reviews</a>.</p>
       </details>
       <details id="music">
-        <summary><span class="label">Music</span><span class="note-title">Give the last track another listen</span></summary>
-        <p>Play an album’s final track on its own, then hear it again after the rest of the record. A lyric or melody that seemed incidental the first time might feel like an answer to something the opener set up.</p>
+        <summary><span class="note-heading"><span class="label">Music</span><span class="note-title">What I’ve been listening to</span></span></summary>
+        <p>The album chart is based on my past four weeks of listening. <a href="https://open.spotify.com/user/31inkfp72xvozh2pk7wntg5ptwtm">Find me on Spotify</a>.</p>
       </details>
       <details id="coffee">
-        <summary><span class="label">Coffee</span><span class="note-title">Taste the same cup as it cools</span></summary>
-        <p>Take a sip when your coffee is warm enough to drink, then another a few minutes later. Jot down what you notice each time. A cup that starts out tasting mostly roasty may reveal a sweetness you missed on the first sip.</p>
+        <summary><span class="note-heading"><span class="label">Coffee</span><span class="note-title">Coffee notebook</span></span></summary>
+        <p>No coffee entries yet.</p>
       </details>
     </section>
 
     <section class="section about" id="about" aria-labelledby="about-title">
       <h2 id="about-title">About</h2>
-      <p>Curiosity Notes is a place to write about what I watch, what I listen to, and what I’m brewing.</p>
+      <p>I keep a film diary on Letterboxd and track my listening through stats.fm. Curiosity Notes brings those two records together and leaves room for longer notes, including coffee.</p>
       <ul class="profiles" aria-label="My profiles">
         <li><a class="profile" href="https://open.spotify.com/user/31inkfp72xvozh2pk7wntg5ptwtm?si=0618cfb0ea4549bf"><strong>Spotify</strong><span>What I’m listening to</span></a></li>
         <li><a class="profile" href="https://letterboxd.com/khimasia_/"><strong>Letterboxd</strong><span>What I’m watching</span></a></li>
@@ -101,6 +108,6 @@
     window.addEventListener('hashchange', openLinkedNote);
     openLinkedNote();
   </script>
-  <script src="rotation.js?v=6" defer></script>
+  <script src="rotation.js?v=7" defer></script>
 </body>
 </html>
