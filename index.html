@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A personal notebook about film, music, and coffee.">
   <title>Curiosity Notes</title>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body id="top">
   <header class="site-header wrap">
     <a class="wordmark" href="#top">Curiosity Notes</a>
     <nav aria-label="Main navigation">
+      <a class="nav-feature" href="#rotation">Amusements</a>
       <a href="#interests">Interests</a>
-      <a href="#rotation">Rotation</a>
       <a href="#notes">Notes</a>
       <a href="#about">About</a>
     </nav>
@@ -23,47 +23,45 @@
       <div>
         <h1 id="intro-title">Film, music,<br><em>and coffee.</em></h1>
         <p>A personal notebook for scenes that stick, records worth another listen, and what goes into a good cup.</p>
-        <a class="button" href="#rotation">See what’s in rotation</a>
+        <a class="button" href="#rotation">See what I’m into</a>
       </div>
       <div class="notebook" aria-hidden="true"><div class="paper"><span>watch closely.</span><span>listen again.</span><span>brew slowly.</span></div></div>
     </section>
 
-    <section class="section" id="interests" aria-labelledby="interests-title">
-      <div class="section-heading">
-        <h2 id="interests-title">Interests</h2>
-      </div>
-      <div class="topics">
-        <a class="topic" href="#film"><h3>Film</h3><p>Films worth revisiting and the scenes that stay with you.</p></a>
-        <a class="topic" href="#music"><h3>Music</h3><p>Albums, standout tracks, and details that reward a second listen.</p></a>
-        <a class="topic" href="#coffee"><h3>Coffee</h3><p>Beans, brewing experiments, and cafés worth a stop.</p></a>
-      </div>
-    </section>
-
-    <section class="section" id="rotation" aria-labelledby="rotation-title" data-endpoint="https://curiosity-notes-rotation.khimasia20-curiosity-notes.workers.dev">
-      <div class="section-heading"><h2 id="rotation-title">In rotation</h2></div>
+    <section class="section amusements" id="rotation" aria-labelledby="rotation-title" data-endpoint="https://curiosity-notes-rotation.khimasia20-curiosity-notes.workers.dev">
+      <div class="section-heading"><h2 id="rotation-title">Current Amusements</h2></div>
       <div class="rotation-grid">
         <div class="rotation-card" data-feed="films">
           <h3>Recently watched</h3>
           <p role="status">Recent films couldn’t load. You can still visit the diary below.</p>
           <div class="rotation-skeleton" hidden aria-hidden="true"></div>
           <div class="rotation-carousel" hidden>
-            <button class="rotation-arrow" type="button" data-direction="-1" aria-label="Scroll movies left" aria-controls="rotation-films" disabled>‹</button>
+            <button class="rotation-arrow" type="button" data-direction="-1" aria-label="Scroll movies left" aria-controls="rotation-films" disabled></button>
             <ol id="rotation-films" aria-label="Recently watched films" tabindex="0"></ol>
-            <button class="rotation-arrow" type="button" data-direction="1" aria-label="Scroll movies right" aria-controls="rotation-films" disabled>›</button>
+            <button class="rotation-arrow" type="button" data-direction="1" aria-label="Scroll movies right" aria-controls="rotation-films" disabled></button>
           </div>
-          <a class="rotation-source" href="https://letterboxd.com/khimasia_/diary/">View Letterboxd diary</a>
+          <a class="rotation-source" href="https://letterboxd.com/khimasia_/diary/">View Letterboxd diary <span aria-hidden="true">↗</span></a>
         </div>
         <div class="rotation-card" data-feed="albums">
           <h3>Top albums · Last 4 weeks</h3>
           <p role="status">Top albums couldn’t load. You can still visit the profile below.</p>
           <div class="rotation-skeleton" hidden aria-hidden="true"></div>
           <div class="rotation-carousel" hidden>
-            <button class="rotation-arrow" type="button" data-direction="-1" aria-label="Scroll albums left" aria-controls="rotation-albums" disabled>‹</button>
+            <button class="rotation-arrow" type="button" data-direction="-1" aria-label="Scroll albums left" aria-controls="rotation-albums" disabled></button>
             <ol id="rotation-albums" aria-label="Top albums" tabindex="0"></ol>
-            <button class="rotation-arrow" type="button" data-direction="1" aria-label="Scroll albums right" aria-controls="rotation-albums" disabled>›</button>
+            <button class="rotation-arrow" type="button" data-direction="1" aria-label="Scroll albums right" aria-controls="rotation-albums" disabled></button>
           </div>
-          <a class="rotation-source" href="https://stats.fm/31inkfp72xvozh2pk7wntg5ptwtm">View stats.fm profile</a>
+          <a class="rotation-source" href="https://stats.fm/31inkfp72xvozh2pk7wntg5ptwtm">View stats.fm profile <span aria-hidden="true">↗</span></a>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="interests" aria-labelledby="interests-title">
+      <div class="section-heading"><h2 id="interests-title">Interests</h2></div>
+      <div class="topics">
+        <a class="topic" href="#film"><h3>Film</h3><p>Films worth revisiting and the scenes that stay with you.</p></a>
+        <a class="topic" href="#music"><h3>Music</h3><p>Albums, standout tracks, and details that reward a second listen.</p></a>
+        <a class="topic" href="#coffee"><h3>Coffee</h3><p>Beans, brewing experiments, and cafés worth a stop.</p></a>
       </div>
     </section>
 
@@ -94,7 +92,7 @@
     </section>
   </main>
 
-  <footer class="wrap site-footer"><span>Curiosity Notes</span><a href="#top">Back to top</a></footer>
+  <footer class="wrap site-footer"><a href="#top">Back to top</a></footer>
   <script>
     function openLinkedNote() {
       const target = document.getElementById(window.location.hash.slice(1));
