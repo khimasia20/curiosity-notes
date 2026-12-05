@@ -45,7 +45,7 @@ function connectCarousel(carousel) {
       const copyTiles = () => items.map(item => {
         const tile = rotationTile(item, isFilm);
         tile.setAttribute('aria-hidden', 'true');
-        if (item.url) tile.firstElementChild.tabIndex = -1;
+        for (const link of tile.querySelectorAll('a')) link.tabIndex = -1;
         return tile;
       });
       list.replaceChildren(...copyTiles(), ...tiles, ...copyTiles());
@@ -108,6 +108,14 @@ function rotationTile(item, isFilm) {
     tile.append(subtitle);
   }
   row.append(tile);
+  if (isFilm && item.reviewUrl) {
+    const review = document.createElement('a');
+    review.className = 'rotation-review';
+    review.href = item.reviewUrl;
+    review.textContent = 'My Review';
+    review.setAttribute('aria-label', `My Review of ${item.title}`);
+    row.append(review);
+  }
   return row;
 }
 

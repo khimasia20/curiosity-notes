@@ -81,6 +81,8 @@ h3 { font-size: 1.65rem; }
 .rotation-artwork { aspect-ratio: 1 / var(--artwork-ratio); overflow: hidden; border-radius: .3rem; background: #dce6d5; }
 .rotation-artwork img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .rotation-meta { color: var(--muted); font-size: .8125rem; }
+.rotation-review { display: inline-flex; align-items: center; min-height: 2rem; margin-top: .6rem; padding: .18rem .65rem; border: 1px solid var(--accent); border-radius: .3rem; color: var(--accent); font-size: .8125rem; font-weight: 600; text-decoration: none; }
+.rotation-review:hover { background: #f4e8d2; text-decoration: underline; }
 .rotation-source { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .75rem; border: 1px solid var(--line); border-radius: 1rem; color: var(--forest); font-size: .9rem; text-decoration: none; }
 .rotation-source span { color: var(--accent); }
 .rotation-source:is(:hover, :focus-visible) { border-color: var(--accent); color: var(--accent); text-decoration: underline; }

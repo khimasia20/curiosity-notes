@@ -1,4 +1,5 @@
 const FILMS = 'https://letterboxd.com/khimasia_/rss/';
+const PROFILE_REVIEWS = 'https://letterboxd.com/khimasia_/reviews/';
 const LIMIT = 10;
 const TOP_ALBUMS = `https://api.stats.fm/api/v1/users/31inkfp72xvozh2pk7wntg5ptwtm/top/albums?range=weeks&limit=${LIMIT}`;
 // Verified Spotify editions for releases whose stats.fm records omit a Spotify ID.
@@ -10,7 +11,7 @@ const SPOTIFY_ALBUM_IDS = {
 };
 
 function field(xml, tag) {
-  const raw = xml.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`))?.[1]?.trim() ?? '';
+  const raw = xml.match(new RegExp(`<${tag}(?:\\s+[^>]*)?>([\\s\\S]*?)</${tag}>`))?.[1]?.trim() ?? '';
   if (raw.startsWith('<![CDATA[') && raw.endsWith(']]>')) return raw.slice(9, -3).trim();
   return decodeEntities(raw);
 }
@@ -33,6 +34,19 @@ function letterboxdFilmUrl(link) {
   return slug ? `https://letterboxd.com/film/${slug}/` : null;
 }
 
+function memberReviewUrl(link) {
+  const path = link.match(/^(?:https:\/\/letterboxd\.com)?(\/khimasia_\/film\/[a-z0-9-]+\/(?:\d+\/)?)$/i)?.[1];
+  return path ? `https://letterboxd.com${path}` : null;
+}
+
+async function loadProfileReviews() {
+  const response = await fetch(PROFILE_REVIEWS, { signal: AbortSignal.timeout(2500) });
+  if (!response.ok) return [];
+  const html = await response.text();
+  return [...html.matchAll(/<h2\b[^>]*class="[^"]*\bprimaryname\b[^"]*"[^>]*>\s*<a\b[^>]*href="([^"]+)"/gi)]
+    .map(([, link]) => memberReviewUrl(link)).filter(Boolean);
+}
+
 function spotifyAlbumUrl(album) {
   const catalogIds = album.externalIds?.spotify;
   const spotifyId = (Array.isArray(catalogIds) ? catalogIds.find(id => /^[a-zA-Z0-9]{22}$/.test(id)) : null)
@@ -42,6 +56,7 @@ function spotifyAlbumUrl(album) {
 
 function filmEntry(item) {
   const description = field(item, 'description');
+  const link = field(item, 'link');
   const image = description.match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i)?.[1];
   const rating = Number(field(item, 'letterboxd:memberRating'));
   return {
@@ -50,19 +65,29 @@ function filmEntry(item) {
     watched: field(item, 'letterboxd:watchedDate'),
     image: image ? httpsUrl(decodeEntities(image)) : null,
     rating: rating >= 0.5 && rating <= 5 ? rating : null,
-    url: letterboxdFilmUrl(field(item, 'link')),
+    url: letterboxdFilmUrl(link),
+    reviewUrl: /^letterboxd-review-\d+$/.test(field(item, 'guid')) ? memberReviewUrl(link) : null,
   };
 }
 
 async function loadFilms() {
-  const response = await fetch(FILMS, { signal: AbortSignal.timeout(8000) });
+  const [response, profileReviews] = await Promise.all([
+    fetch(FILMS, { signal: AbortSignal.timeout(8000) }),
+    loadProfileReviews().catch(() => []),
+  ]);
   if (!response.ok) throw new Error('Letterboxd feed unavailable');
   const xml = await response.text();
   if (!/<rss\b/i.test(xml)) throw new Error('Expected an RSS feed');
-  const films = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)]
-    .map(([, item]) => filmEntry(item)).filter(film => film.title && film.watched);
-  return films.sort((a, b) => b.watched.localeCompare(a.watched)).slice(0, LIMIT)
-    .map(({ title, year, image, rating, url }) => ({ title, subtitle: year, image, rating, url }));
+  const entries = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item]) => filmEntry(item));
+  const reviews = new Map();
+  for (const reviewUrl of [...profileReviews, ...entries.map(entry => entry.reviewUrl)].filter(Boolean)) {
+    const filmUrl = letterboxdFilmUrl(reviewUrl);
+    if (!reviews.has(filmUrl)) reviews.set(filmUrl, reviewUrl);
+  }
+  return entries.filter(film => film.title && film.watched).sort((a, b) => b.watched.localeCompare(a.watched))
+    .slice(0, LIMIT).map(({ title, year, image, rating, url, reviewUrl }) => ({
+      title, subtitle: year, image, rating, url, reviewUrl: reviewUrl ?? reviews.get(url) ?? null,
+    }));
 }
 
 async function loadAlbums() {
