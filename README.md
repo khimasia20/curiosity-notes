@@ -7,9 +7,15 @@ See [UI and usability notes](UI-NOTES.md) for design decisions, open questions, 
 ## Make it yours
 
 - Edit the title, opening paragraph, and About section in `index.html`.
-- Film, music, and coffee each link to a sample note. When replacing a sample, keep the note's `id` so its topic link still works.
+- Film, music, and coffee each link to a Notebook entry. When editing those entries, keep their existing `id` so their topic links still work.
 - To add a note, copy a `<details>` block in the Notebook section, give it a unique `id`, and replace its topic, title, and text. Remove `open` if the note should start collapsed.
 - Change colors at the top of `styles.css`.
+
+## Add a post
+
+1. Create `posts/<post-slug>/index.html`. Use an existing post for the shared header, navigation, and footer, then give the page a unique title, category, and publication date.
+2. Add a link to the homepage’s **Posts** list. Include the headline and category subtitle. Keep the full text and images on the post page.
+3. Keep dated chart articles as snapshots. The live **Current Amusements** feed updates independently.
 
 ## Publish on GitHub Pages
 

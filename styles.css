@@ -119,6 +119,36 @@ a.profile { text-decoration: none; }
 a.profile:hover strong { text-decoration: underline; }
 .site-footer { justify-content: flex-end; padding-block: .8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
 
+.post-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.post-list li { border-bottom: 1px solid var(--line); }
+.post-link { display: block; padding: 1.05rem 0; text-decoration: none; }
+.post-link h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+.post-link p, .post-category { color: var(--accent); font-size: .875rem; font-weight: 600; }
+.post-link p { margin-top: .25rem; }
+.post-link:hover h3 { color: var(--accent); text-decoration: underline; }
+
+.post-page { max-width: 51rem; padding-block: clamp(2rem, 6vw, 4.5rem); }
+.post-header { margin-bottom: clamp(1.5rem, 4vw, 2.75rem); }
+.post-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; margin-bottom: .75rem; color: var(--muted); font-size: .9rem; }
+.post-header h1 { font-size: clamp(2.65rem, 6vw, 5rem); }
+.post-header > p:last-child { max-width: 58ch; margin-top: .85rem; color: var(--muted); font-size: 1.0625rem; }
+.album-ranking { list-style: none; margin: 0; padding: 0; }
+.album-entry { display: grid; grid-template: "rank cover details listening" / 1.75rem 4.5rem minmax(0, 1fr) auto; align-items: center; gap: .5rem 1rem; padding-block: .9rem; border-bottom: 1px solid var(--line); }
+.album-cover { grid-area: cover; display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: .2rem; background: #dce6d5; }
+.album-position { grid-area: rank; color: var(--accent); font: 600 1.3rem/1 var(--serif); font-variant-numeric: tabular-nums; }
+.album-details { grid-area: details; min-width: 0; overflow-wrap: anywhere; }
+.album-details h2 { font-size: clamp(1.35rem, 2.7vw, 1.8rem); }
+.album-details h2 a { text-decoration-thickness: .06em; text-underline-offset: .14em; }
+.album-artist, .album-listening { color: var(--muted); font-size: .9rem; }
+.album-artist { margin-top: .2rem; }
+.album-listening { grid-area: listening; font-variant-numeric: tabular-nums; }
+.album-entry-lead { grid-template: "cover ." 1fr "cover rank" auto "cover details" auto "cover listening" auto "cover ." 1fr / minmax(8rem, 13rem) minmax(0, 1fr); gap: .45rem clamp(.9rem, 4vw, 2rem); margin-bottom: .55rem; padding: clamp(.9rem, 3vw, 1.5rem); border: 0; border-radius: .4rem; background: var(--forest); color: var(--cream); }
+.album-entry-lead .album-details h2 { font-size: clamp(1.55rem, 4vw, 3rem); }
+.album-entry-lead .album-position { color: #f0d5a3; }
+.album-entry-lead .album-artist, .album-entry-lead .album-listening { color: #e1eddf; }
+.album-entry-lead a:focus-visible { outline-color: var(--cream); }
+.post-source { margin-top: 1.4rem; color: var(--muted); font-size: .9rem; }
+
 @media (max-width: 60rem) {
   .rotation-browse:not([hidden]) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
 }
@@ -137,4 +167,6 @@ a.profile:hover strong { text-decoration: underline; }
 }
 @media (max-width: 36rem) {
   .rotation-browse:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .album-entry { grid-template: "rank cover details" auto "rank cover listening" auto / 1.15rem 3.5rem minmax(0, 1fr); gap: .2rem .55rem; }
+  .album-entry-lead { grid-template: "cover rank" auto "cover details" auto "cover listening" auto / minmax(0, .85fr) minmax(0, 1.15fr); gap: .25rem .75rem; }
 }
