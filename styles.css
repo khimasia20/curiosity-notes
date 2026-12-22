@@ -186,6 +186,7 @@ a.profile:hover strong { text-decoration: underline; }
   scroll-margin-top: 1rem;
 }
 .project h3 { font-size: clamp(1.9rem, 3vw, 2.55rem); letter-spacing: -.025em; text-wrap: balance; }
+.project + .project { margin-top: clamp(2rem, 5vw, 3.5rem); }
 .project-byline { margin-top: .8rem; font-size: .925rem; color: var(--muted); }
 .project-summary { grid-area: 1 / 2 / 3 / 3; max-width: 65ch; }
 .project-summary h4 { margin: 0 0 .45rem; font-size: 1rem; color: var(--forest); }
