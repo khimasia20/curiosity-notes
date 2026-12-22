@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A personal notebook about film, music, and coffee.">
+  <meta name="description" content="A personal notebook about film, music, and coffee, alongside research projects in empirical finance.">
   <title>Curiosity Notes</title>
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
   <script src="vines.js" defer></script>
 </head>
 <body id="top">
@@ -14,6 +14,7 @@
     <nav aria-label="Main navigation">
       <a class="nav-feature" href="#rotation">Current Amusements</a>
       <a href="#posts">Posts</a>
+      <a href="#projects">Projects</a>
       <a href="#about">About</a>
     </nav>
   </header>
@@ -105,6 +106,28 @@
           </a>
         </li>
       </ul>
+    </section>
+
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading"><h2 id="projects-title">Projects</h2></div>
+      <article class="project" id="spy-wheel-research" aria-labelledby="spy-wheel-title">
+        <header>
+          <p class="post-meta"><span class="post-category">Empirical finance</span><time datetime="2026-12">December 2026</time></p>
+          <h3 id="spy-wheel-title">Do better volatility forecasts improve the SPY wheel?</h3>
+          <p class="project-byline">SPY Wheel Research by khimasia20</p>
+        </header>
+        <div class="project-summary">
+          <h4>Abstract</h4>
+          <p>In a SPY wheel, investors sell cash-secured puts and then sell covered calls if they acquire shares. I tested four volatility models against simpler ways of choosing puts over 741 trading sessions from January 2024 to December 2026.</p>
+          <p>XGBoost produced the most accurate five-day volatility forecasts. Its weekly strategy returned 26.52% in the simulation. A simple rule that kept put strikes at least 4% below SPY’s price returned 26.13%.</p>
+          <h4>How I’d use this in my work</h4>
+          <p>XGBoost gained just 0.39 percentage points in return over the simple rule, while the largest peak-to-trough loss rose from 5.98% to 10.34%. In future model evaluations, I’d test how each forecast changes the trades I’d make and how much additional risk those decisions introduce.</p>
+        </div>
+        <div class="project-links">
+          <a class="button" href="projects/spy-wheel-research.pdf" type="application/pdf">Read full paper <span>(PDF)</span></a>
+          <a href="https://github.com/khimasia20/spy-wheel-research">View on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
     </section>
 
     <section class="section about" id="about" aria-labelledby="about-title">

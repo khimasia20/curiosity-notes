@@ -176,6 +176,27 @@ a.profile:hover strong { text-decoration: underline; }
 .post-link p { margin-top: .25rem; }
 .post-link:hover h3 { color: var(--accent); text-decoration: underline; }
 
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-rows: auto 1fr;
+  gap: 1.5rem clamp(2rem, 6vw, 5rem);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(1.25rem, 3vw, 2rem);
+  scroll-margin-top: 1rem;
+}
+.project h3 { font-size: clamp(1.9rem, 3vw, 2.55rem); letter-spacing: -.025em; text-wrap: balance; }
+.project-byline { margin-top: .8rem; font-size: .925rem; color: var(--muted); }
+.project-summary { grid-area: 1 / 2 / 3 / 3; max-width: 65ch; }
+.project-summary h4 { margin: 0 0 .45rem; font-size: 1rem; color: var(--forest); }
+.project-summary p + p { margin-top: .75rem; }
+.project-summary p + h4 { margin-top: 1.4rem; }
+.project-links { display: flex; flex-wrap: wrap; align-items: center; align-self: start; gap: .5rem clamp(.85rem, 1.7vw, 1.25rem); }
+.project-links a { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; font-size: .9rem; font-weight: 600; }
+.project-links .button { margin-top: 0; padding: .7rem .85rem; }
+.project-links .button span { font-weight: 400; font-size: .8125rem; }
+.project-links a:not(.button):hover { color: var(--accent); }
+
 .post-page { max-width: 51rem; padding-block: clamp(2rem, 6vw, 4.5rem); }
 .post-header { margin-bottom: clamp(1.5rem, 4vw, 2.75rem); }
 .post-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; margin-bottom: .75rem; color: var(--muted); font-size: .9rem; }
@@ -214,6 +235,8 @@ a.profile:hover strong { text-decoration: underline; }
   .rotation-browse:not([hidden]) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
 }
 @media (max-width: 56rem) {
+  .project { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .project-summary { grid-area: auto; }
   .hero { grid-template-columns: 1fr; }
   .hero h1 { font-size: 3.75rem; }
   .feature-body h2 { font-size: clamp(1rem, 3.4vw, 1.4rem); }

@@ -19,6 +19,10 @@ The Film card uses a [theater photograph by Martin Widenka](https://unsplash.com
 
 The essay’s banner uses five stills from the Rotten Tomatoes galleries for [The Odyssey](https://www.rottentomatoes.com/m/the_odyssey_2026/pictures), [La Bola Negra](https://www.rottentomatoes.com/m/la_bola_negra/pictures), [Godzilla Minus Zero](https://www.rottentomatoes.com/m/godzilla_minus_zero/pictures), [Club Kid](https://www.rottentomatoes.com/m/club_kid/pictures) and [Project Hail Mary](https://www.rottentomatoes.com/m/project_hail_mary/pictures).
 
+## Add a project
+
+Copy the `article.project` inside `#projects` in `index.html`. Update its unique ID, title ID and `aria-labelledby` together. Include the paper’s byline, a short abstract and a concrete takeaway for your work. Place the public PDF in `projects/` and link to it and the project repository. Check both links on the published site.
+
 ## Publish on GitHub Pages
 
 1. Create a new public GitHub repository. Use `YOUR-USERNAME.github.io` for the address `https://YOUR-USERNAME.github.io/`, or choose `personal-site` for `https://YOUR-USERNAME.github.io/personal-site/`.
