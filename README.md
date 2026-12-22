@@ -7,8 +7,6 @@ See [UI and usability notes](UI-NOTES.md) for design decisions, open questions, 
 ## Make it yours
 
 - Edit the title, opening paragraph, and About section in `index.html`.
-- Film, music, and coffee each link to a Notebook entry. When editing those entries, keep their existing `id` so their topic links still work.
-- To add a note, copy a `<details>` block in the Notebook section, give it a unique `id`, and replace its topic, title, and text. Remove `open` if the note should start collapsed.
 - Change colors at the top of `styles.css`.
 
 ## Add a post
@@ -18,6 +16,8 @@ See [UI and usability notes](UI-NOTES.md) for design decisions, open questions, 
 3. Supply album-post lineups and writing manually. Add each album’s paragraphs inside its `album-note` block. The live **Current Amusements** feed updates independently.
 
 The Film card uses a [theater photograph by Martin Widenka](https://unsplash.com/photos/hF-SdHIU2lQ). The film essay uses poster thumbnails from Rotten Tomatoes and links to Letterboxd.
+
+The essay’s banner uses five stills from the Rotten Tomatoes galleries for [The Odyssey](https://www.rottentomatoes.com/m/the_odyssey_2026/pictures), [La Bola Negra](https://www.rottentomatoes.com/m/la_bola_negra/pictures), [Godzilla Minus Zero](https://www.rottentomatoes.com/m/godzilla_minus_zero/pictures), [Club Kid](https://www.rottentomatoes.com/m/club_kid/pictures) and [Project Hail Mary](https://www.rottentomatoes.com/m/project_hail_mary/pictures).
 
 ## Publish on GitHub Pages
 

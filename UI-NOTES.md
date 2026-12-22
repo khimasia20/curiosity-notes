@@ -4,19 +4,18 @@ Use this file for design feedback from Preet, Claude, and Codex. Record what you
 
 ## Current design
 
-- Curiosity Notes is a personal notebook about film, music, and coffee. The live rotation is the main reason to revisit the site. The notebook is where original writing belongs.
-- Current Amusements uses the same name in navigation, the hero button, and the section heading. It appears ahead of Interests and keeps the `#rotation` anchor. The site hosts Archivo Expanded for display headings, Newsreader for album titles and notebook accents, and Inter for body text. Warm brown marks the section rule, featured navigation link, topic labels, and focus rings. The cream paper sits on a forest green panel.
+- Curiosity Notes is a personal notebook about film, music, and coffee. The homepage features the latest Music and Film essays, then Current Amusements, Posts and About. Preet chose to remove Interests and Notebook because those sections repeated material elsewhere.
+- Current Amusements uses the same name in navigation, the hero button, and the section heading. It keeps the `#rotation` anchor. The site hosts Archivo Expanded for display headings, Newsreader for album titles and long-form writing, and Inter for navigation and captions.
 - The two rotation rows are equally wide. Movies use 2:3 posters, ratings beneath the art, and links to the main Letterboxd film pages. Albums use square covers and direct Spotify album links when verified. The source ranking is stats.fm’s past four weeks.
 - Both rows loop in either direction. **See all** switches either row to a grid for faster browsing. Keep the circle-free arrows centered on the artwork itself, independent of the ratings and captions below. Preserve the hidden scrollbars, keyboard focus, native swipe, and 44 px square button targets. The repeated cards used for wrapping stay out of the tab order and accessibility tree.
 - Loading placeholders keep the artwork space open and pulse briefly when reduced motion is off. Each feed has its own empty or failure message and a link to its source. Card titles use up to two lines without reserving an empty line, with the full title kept in the link text. Artwork is decorative when its title already names the card.
-- The Notebook links to Preet’s published film reviews and Spotify profile. Coffee has an honest empty state until there is a real note. The navigation marks Current Amusements as the featured link and does not imply that the last clicked anchor is the visible section.
+- The 2026 film essay opens with five stills in a row. The banner can extend beyond the reading column on desktop. Four unnumbered Newsreader headings group the films by theme. Keep the essay, its film posters and the links to individual reviews together.
 
 ## Open questions
 
 | Topic | Proposal and tradeoff | Status |
 | --- | --- | --- |
-| Order on mobile | Move Current Amusements above Interests and shorten the mobile hero. | Shipped |
-| Notebook content | Publish one short original entry per topic. The template posts were retired and existing film writing is linked. | Needs Preet’s writing or topic choices |
+| Order on mobile | Show the two featured essays above Current Amusements. | Shipped |
 | Mobile arrow treatment | Use thicker chevrons with the existing 44 px targets. Keep the artwork visible and honor Preet’s preference for circle-free controls. | Shipped |
 | Dark mode or sticky navigation | Revisit if readers ask for either after the site has more posts. Both add visual and interaction details to maintain. | Deferred |
 

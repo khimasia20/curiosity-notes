@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A personal notebook about film, music, and coffee.">
   <title>Curiosity Notes</title>
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body id="top">
   <header class="site-header wrap">
@@ -13,7 +13,6 @@
     <nav aria-label="Main navigation">
       <a class="nav-feature" href="#rotation">Current Amusements</a>
       <a href="#posts">Posts</a>
-      <a href="#interests">Interests</a>
       <a href="#about">About</a>
     </nav>
   </header>
@@ -107,31 +106,6 @@
       </ul>
     </section>
 
-    <section class="section" id="interests" aria-labelledby="interests-title">
-      <div class="section-heading"><h2 id="interests-title">Interests</h2></div>
-      <div class="topics">
-        <a class="topic" href="#film"><h3>Film</h3><p>Films worth revisiting and the scenes that stay with you.</p></a>
-        <a class="topic" href="#music"><h3>Music</h3><p>Albums, standout tracks, and details that reward a second listen.</p></a>
-        <a class="topic" href="#coffee"><h3>Coffee</h3><p>Beans, brewing experiments, and cafés worth a stop.</p></a>
-      </div>
-    </section>
-
-    <section class="section" id="notes" aria-labelledby="notes-title">
-      <div class="section-heading"><h2 id="notes-title">Notebook</h2></div>
-      <details id="film" open>
-        <summary><span class="note-heading"><span class="label">Film</span><span class="note-title">Film reviews and diary</span></span></summary>
-        <p>When I’ve written about a film in Current Amusements, the My Review button opens that entry. <a href="https://letterboxd.com/khimasia_/reviews/">Browse all my Letterboxd reviews</a>.</p>
-      </details>
-      <details id="music">
-        <summary><span class="note-heading"><span class="label">Music</span><span class="note-title">What I’ve been listening to</span></span></summary>
-        <p>The album chart is based on my past four weeks of listening. <a href="https://open.spotify.com/user/31inkfp72xvozh2pk7wntg5ptwtm">Find me on Spotify</a>.</p>
-      </details>
-      <details id="coffee">
-        <summary><span class="note-heading"><span class="label">Coffee</span><span class="note-title">Coffee notebook</span></span></summary>
-        <p>No coffee entries yet.</p>
-      </details>
-    </section>
-
     <section class="section about" id="about" aria-labelledby="about-title">
       <h2 id="about-title">About</h2>
       <p>I keep a film diary on Letterboxd and track my listening through stats.fm. Curiosity Notes brings those two records together and leaves room for longer notes, including coffee.</p>
@@ -143,14 +117,6 @@
   </main>
 
   <footer class="wrap site-footer"><a href="#top">Back to top</a></footer>
-  <script>
-    function openLinkedNote() {
-      const target = document.getElementById(window.location.hash.slice(1));
-      if (target instanceof HTMLDetailsElement) target.open = true;
-    }
-    window.addEventListener('hashchange', openLinkedNote);
-    openLinkedNote();
-  </script>
   <script src="rotation.js?v=7" defer></script>
 </body>
 </html>
