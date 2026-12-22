@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A personal notebook about film, music, and coffee.">
   <title>Curiosity Notes</title>
-  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body id="top">
   <header class="site-header wrap">
@@ -25,7 +25,32 @@
         <p>A personal notebook for scenes that stick, records worth another listen, and what goes into a good cup.</p>
         <a class="button" href="#rotation">Current Amusements</a>
       </div>
-      <div class="notebook" aria-hidden="true"><div class="paper"><span>watch closely.</span><span>listen again.</span><span>brew slowly.</span></div></div>
+      <section class="hero-features" aria-label="Latest essays">
+        <a class="hero-feature" href="posts/most-played-albums-dec-2026/">
+          <div class="feature-art">
+            <div class="feature-records">
+              <img src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02d82c783468b5f94aff24ebdd" alt="" width="300" height="300">
+              <img src="https://i.scdn.co/image/ab67616d0000b27325a647ace83ba32770ab5d0f" alt="" width="300" height="300">
+              <img src="https://i.scdn.co/image/ab67616d0000b273cab898cdda3ee7d1e9b25646" alt="" width="300" height="300">
+            </div>
+          </div>
+          <div class="feature-body">
+            <span class="feature-category">Music</span>
+            <h2>My favorite albums of 2026</h2>
+            <span class="feature-more">Read the essay <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="hero-feature" href="posts/favorite-films-2026/">
+          <div class="feature-art">
+            <img src="assets/theater.jpg" alt="" width="800" height="480">
+          </div>
+          <div class="feature-body">
+            <span class="feature-category">Film</span>
+            <h2>My favorite films of 2026</h2>
+            <span class="feature-more">Read the essay <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </section>
     </section>
 
     <section class="section amusements" id="rotation" aria-labelledby="rotation-title" data-endpoint="https://curiosity-notes-rotation.khimasia20-curiosity-notes.workers.dev">
@@ -67,6 +92,12 @@
     <section class="section" id="posts" aria-labelledby="posts-title">
       <div class="section-heading"><h2 id="posts-title">Posts</h2></div>
       <ul class="post-list" role="list">
+        <li>
+          <a class="post-link" href="posts/favorite-films-2026/">
+            <h3>My favorite films of 2026</h3>
+            <p>Film</p>
+          </a>
+        </li>
         <li>
           <a class="post-link" href="posts/most-played-albums-dec-2026/">
             <h3>My favorite albums of 2026</h3>

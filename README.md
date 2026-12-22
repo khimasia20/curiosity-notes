@@ -14,8 +14,10 @@ See [UI and usability notes](UI-NOTES.md) for design decisions, open questions, 
 ## Add a post
 
 1. Create `posts/<post-slug>/index.html`. Use an existing post for the shared header, navigation, and footer, then give the page a unique title, category, and publication date.
-2. Add a link to the homepage’s **Posts** list. Include the headline and category subtitle. Keep the full text and images on the post page.
+2. Put the headline and category at the top of the homepage’s **Posts** list. For a Music or Film post, also replace that category’s link, headline and artwork in `hero-features`. Keep one featured essay per category.
 3. Supply album-post lineups and writing manually. Add each album’s paragraphs inside its `album-note` block. The live **Current Amusements** feed updates independently.
+
+The Film card uses a [theater photograph by Martin Widenka](https://unsplash.com/photos/hF-SdHIU2lQ). The film essay uses poster thumbnails from Rotten Tomatoes and links to Letterboxd.
 
 ## Publish on GitHub Pages
 
