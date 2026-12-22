@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 430 1000" fill="none">
+  <defs>
+    <!-- The leaf stems meet the branches at the origin of each shape. -->
+    <g id="leaf">
+      <path d="M0 0Q8 -2 17 -1" stroke="#547454" stroke-width="2"/>
+      <path d="M15 -1C26 -33 68 -36 111 -6C83 -6 50 44 15 -1Z" fill="currentColor"/>
+      <path d="M15 -1Q59 -12 111 -6C83 -6 50 44 15 -1" fill="#294f38" opacity=".24"/>
+      <path d="M15 -1Q52 -12 105 -6M35 -6Q40 -14 50 -20M50 -8Q56 -15 66 -18M68 -8L78 -14M36 -5Q43 7 53 11M51 -7Q59 2 70 4M68 -8L82 -2" stroke="#e0e7ba" stroke-width="1.15" opacity=".72"/>
+    </g>
+    <g id="heart">
+      <path d="M0 0Q10 -3 24 0" stroke="#476640" stroke-width="2.5"/>
+      <path d="M24 0C-3 -13 26 -48 63 -32C92 -22 102 -7 121 -5C101 -1 81 30 50 32C13 34 3 7 24 0" fill="currentColor"/>
+      <path d="M24 0Q79 -10 121 -5C101 -1 81 30 50 32C13 34 3 7 24 0" fill="#274c38" opacity=".26"/>
+      <path d="M23 0Q77 -10 114 -5M25 0Q23 -14 32 -24M25 0Q22 13 39 24M29 -1Q37 -21 55 -29M31 0Q39 16 58 22M48 -4Q58 -18 70 -23M49 -4Q64 14 74 14M69 -6Q77 -16 84 -16M69 -6Q80 4 88 5" stroke="#ecf0cd" opacity=".65" stroke-width="1.4"/>
+    </g>
+    <g id="sprig">
+      <path d="M0 0Q80 -34 152 1" stroke="#64815a" stroke-width="2"/>
+      <use xlink:href="#leaf" transform="translate(33 -10) rotate(44) scale(.65)" color="#557853"/>
+      <use xlink:href="#leaf" transform="translate(58 -14) rotate(-52) scale(.76)" color="#6a8c55"/>
+      <use xlink:href="#leaf" transform="translate(87 -15) rotate(58) scale(.56)" color="#436949"/>
+      <use xlink:href="#leaf" transform="translate(116 -10) rotate(-26) scale(.48)" color="#91a866"/>
+      <use xlink:href="#leaf" transform="translate(141 -4) rotate(29) scale(.54)" color="#70915c"/>
+    </g>
+    <g id="berries">
+      <path d="M0 0Q21 -2 43 15M18 3L35 -9M35 10L60 1" stroke="#788051" stroke-width="1.6"/>
+      <circle cx="45" cy="16" r="7" fill="#ab6929"/>
+      <circle cx="61" cy="1" r="5" fill="#d59a40"/>
+      <circle cx="36" cy="-10" r="6" fill="#c4832d"/>
+      <path d="M41 15l2 -2M33 -11l2 -2" stroke="#fee9b0" stroke-width="2"/>
+    </g>
+    <path id="curl" d="M0 0C92 -13 43 92 120 70C163 58 137 16 116 33C100 45 119 57 125 45" stroke="#598059" stroke-width="1.7"/>
+  </defs>
+  <g stroke-linecap="round">
+    <path d="M60 0C87 117 3 153 65 277S99 415 52 510S-6 653 82 774S33 883 60 1000" stroke="#476945" stroke-width="5"/>
+    <path d="M-5 336C135 313 82 152 173 67Q205 38 213 -9M-19 597C107 705 234 572 229 436S105 179 77 107M-19 834Q67 785 100 857C129 928 268 958 333 887" stroke="#638259" stroke-width="2.5"/>
+    <use xlink:href="#leaf" transform="translate(64 26) rotate(136) scale(.97)" color="#739358"/>
+    <use xlink:href="#heart" transform="translate(64 26) rotate(49) scale(.85)" color="#365a42"/>
+    <use xlink:href="#sprig" transform="translate(184 55) rotate(16)"/>
+    <use xlink:href="#heart" transform="translate(151 94) rotate(-107) scale(.61)" color="#8aa06b"/>
+    <use xlink:href="#leaf" transform="translate(137 116) rotate(36) scale(1.1)" color="#4c754e"/>
+    <use xlink:href="#curl" transform="translate(129 138) rotate(-19)"/>
+    <use xlink:href="#leaf" transform="translate(54 127) rotate(153) scale(1.13)" color="#426348"/>
+    <use xlink:href="#berries" transform="translate(46 155) rotate(-30)"/>
+    <use xlink:href="#heart" transform="translate(43 195) rotate(65)" color="#638756"/>
+    <use xlink:href="#sprig" transform="translate(116 195) rotate(25) scale(.8)"/>
+    <use xlink:href="#leaf" transform="translate(98 252) rotate(20)" color="#9aaf69"/>
+    <use xlink:href="#heart" transform="translate(64 277) rotate(171) scale(.85)" color="#829d66"/>
+    <use xlink:href="#berries" transform="translate(80 310) rotate(10)"/>
+    <use xlink:href="#sprig" transform="translate(54 319) rotate(125) scale(.95)"/>
+    <use xlink:href="#heart" transform="translate(101 365) rotate(-13) scale(.87)" color="#4a7454"/>
+    <use xlink:href="#leaf" transform="translate(100 389) rotate(123) scale(1.2)" color="#345b41"/>
+    <use xlink:href="#sprig" transform="translate(213 348) rotate(-12) scale(.92)"/>
+    <use xlink:href="#leaf" transform="translate(228 420) rotate(47) scale(.78)" color="#5e8357"/>
+    <use xlink:href="#curl" transform="translate(86 437) rotate(-34) scale(.82)"/>
+    <use xlink:href="#heart" transform="translate(62 488) rotate(18) scale(1.1)" color="#749456"/>
+    <use xlink:href="#leaf" transform="translate(46 520) rotate(197)" color="#49734c"/>
+    <use xlink:href="#heart" transform="translate(214 525) rotate(-16) scale(.84)" color="#7e9a60"/>
+    <use xlink:href="#sprig" transform="translate(170 593) rotate(13) scale(1.12)"/>
+    <use xlink:href="#leaf" transform="translate(27 568) rotate(42)" color="#477154"/>
+    <use xlink:href="#berries" transform="translate(18 600) rotate(81)"/>
+    <use xlink:href="#heart" transform="translate(102 632) rotate(-40) scale(.85)" color="#375f46"/>
+    <use xlink:href="#leaf" transform="translate(108 627) rotate(64) scale(.83)" color="#53815b"/>
+    <use xlink:href="#sprig" transform="translate(31 686) rotate(20) scale(.88)"/>
+    <use xlink:href="#leaf" transform="translate(49 724) rotate(132) scale(1.1)" color="#819859"/>
+    <use xlink:href="#heart" transform="translate(78 767) rotate(0) scale(.78)" color="#396548"/>
+    <use xlink:href="#curl" transform="translate(169 765) rotate(-32) scale(.8)"/>
+    <use xlink:href="#heart" transform="translate(39 816) rotate(128) scale(1.05)" color="#507755"/>
+    <use xlink:href="#berries" transform="translate(93 845) rotate(-35)"/>
+    <use xlink:href="#leaf" transform="translate(85 886) rotate(157) scale(.93)" color="#395c40"/>
+    <use xlink:href="#heart" transform="translate(149 909) rotate(-49) scale(.8)" color="#7f9962"/>
+    <use xlink:href="#sprig" transform="translate(228 931) rotate(-33) scale(.88)"/>
+    <use xlink:href="#leaf" transform="translate(63 943) rotate(21) scale(.95)" color="#527755"/>
+    <use xlink:href="#leaf" transform="translate(219 930) rotate(50) scale(.74)" color="#476947"/>
+  </g>
+</svg>

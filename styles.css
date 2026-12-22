@@ -16,7 +16,46 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--cream); color: var(--ink); font: 1rem/1.6 Inter, system-ui, sans-serif; }
+body {
+  isolation: isolate;
+  margin: 0;
+  background: linear-gradient(#e9efde, var(--cream) 42%, #f8efd9 73%, #f3e2cf);
+  color: var(--ink);
+  font: 1rem/1.6 Inter, system-ui, sans-serif;
+}
+.vines {
+  --gutter: max(1.125rem, (100vw - 69rem) / 2);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+.vines::before, .vines::after {
+  content: "";
+  position: absolute;
+  inset-block: -25% 0;
+  width: clamp(11rem, 29vw, 38rem);
+  background: url("assets/vines.svg") left top / 100% auto repeat-y;
+  /* Keep the strongest foliage in the margin, even on narrow screens. */
+  --fade: linear-gradient(90deg, #000, #0008 min(22%, var(--gutter) * .55), #0002 min(49%, var(--gutter)), transparent 90%);
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+  opacity: .65;
+  transform: translate3d(calc(-100% * var(--progress, 0)), calc(20% - 20% * var(--progress, 0)), 0);
+}
+.vines::after {
+  right: 0;
+  background-position-y: 14rem;
+  transform: scaleX(-1) translate3d(calc(-100% * var(--progress, 0)), calc(20% - 14% * var(--progress, 0)), 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .vines { opacity: .55; }
+}
+@media print, (forced-colors: active) {
+  .vines { display: none; }
+  body { background: var(--cream); }
+}
 a { color: inherit; text-underline-offset: .25em; }
 a:focus-visible, .rotation-arrow:focus-visible, .rotation-view:focus-visible, .rotation-carousel ol:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 h1, h2, h3, p { margin: 0; }
