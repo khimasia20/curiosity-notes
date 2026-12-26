@@ -6,13 +6,13 @@ See [UI and usability notes](UI-NOTES.md) for design decisions, open questions, 
 
 ## Make it yours
 
-- Edit the title, opening paragraph, and About section in `index.html`.
+- Edit the homepage title and opening paragraph in `index.html` and the About section in `about/index.html`.
 - Change colors at the top of `styles.css`.
 
 ## Add a post
 
 1. Create `posts/<post-slug>/index.html`. Use an existing post for the shared header, navigation, and footer, then give the page a unique title, category, and publication date.
-2. Put the headline and category at the top of the homepage’s **Posts** list. For a Music or Film post, also replace that category’s link, headline and artwork in `hero-features`. Keep one featured essay per category.
+2. Put the headline and category at the top of the list in `posts/index.html`. For a Music or Film post, also replace that category’s link, headline and artwork in `hero-features` on the homepage. Keep one featured essay per category.
 3. Supply album-post lineups and writing manually. Add each album’s paragraphs inside its `album-note` block. The live **Current Amusements** feed updates independently.
 
 The Film card uses a [theater photograph by Martin Widenka](https://unsplash.com/photos/hF-SdHIU2lQ). The film essay uses poster thumbnails from Rotten Tomatoes and links to Letterboxd.
@@ -21,7 +21,7 @@ The essay’s banner uses five stills from the Rotten Tomatoes galleries for [Th
 
 ## Add a project
 
-Copy the `article.project` inside `#projects` in `index.html`. Update its unique ID, title ID and `aria-labelledby` together. Include the paper’s byline, a short abstract and a concrete takeaway for your work. Place the public PDF in `projects/` and link to it and the project repository. Check both links on the published site.
+Copy the `article.project` inside `#projects` in `projects/index.html`. Update its unique ID, title ID and `aria-labelledby` together. Include the paper’s byline, a short abstract and a concrete takeaway for your work. Place the public PDF in `projects/` and link to it and the project repository. Check both links on the published site.
 
 ## Publish on GitHub Pages
 

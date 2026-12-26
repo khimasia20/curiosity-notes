@@ -4,7 +4,7 @@ Use this file for design feedback from Preet, Claude, and Codex. Record what you
 
 ## Current design
 
-- Curiosity Notes is a personal notebook about film, music, and coffee. The homepage features the latest Music and Film essays, then Current Amusements, Posts, Projects and About. Preet chose to remove Interests and Notebook because those sections repeated material elsewhere.
+- Curiosity Notes is a personal notebook about film, music, and coffee. The homepage features the latest Music and Film essays and Current Amusements. Posts, Projects and About each have their own page. The navigation stays visible while scrolling.
 - Projects holds research and professional work separately from Posts. Keep the title, byline, abstract and practical conclusion visible. On narrow screens the paper and repository links follow the summary.
 - Current Amusements uses the same name in navigation, the hero button, and the section heading. It keeps the `#rotation` anchor. The site hosts Archivo Expanded for display headings, Newsreader for album titles and long-form writing, and Inter for navigation and captions.
 - The two rotation rows are equally wide. Movies use 2:3 posters, ratings beneath the art, and links to the main Letterboxd film pages. Albums use square covers and direct Spotify album links when verified. The source ranking is stats.fm’s past four weeks.
