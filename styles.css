@@ -19,7 +19,7 @@
 body {
   isolation: isolate;
   margin: 0;
-  background: linear-gradient(#e9efde, var(--cream) 42%, #f8efd9 73%, #f3e2cf);
+  background: var(--cream);
   color: var(--ink);
   font: 1rem/1.6 Inter, system-ui, sans-serif;
 }
@@ -247,7 +247,7 @@ html[data-theme="dark"] {
   --forest: #b7d3b8;
   --accent: #edc387;
 }
-html[data-theme="dark"] body { background: linear-gradient(#19271f, #202b23 42%, #2b2b20 73%, #302b21); }
+html[data-theme="dark"] body { background: var(--cream); }
 html[data-theme="dark"] body.projects-page { background: #202522; }
 html[data-theme="dark"] .site-header { background: #19241e; }
 html[data-theme="dark"] .vines { opacity: .34; }
