@@ -23,6 +23,7 @@ body {
   color: var(--ink);
   font: 1rem/1.6 Inter, system-ui, sans-serif;
 }
+body.projects-page { background: #f7f7f5; }
 .vines {
   --gutter: max(1.125rem, (100vw - 69rem) / 2);
   position: fixed;
@@ -74,6 +75,9 @@ html { scroll-padding-top: 8rem; }
 .wordmark { font: 600 1.3rem var(--serif); text-decoration: none; }
 nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
 nav a { text-decoration: none; }
+.theme-toggle { padding: .15rem .5rem; border: 1px solid var(--line); border-radius: .3rem; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 nav a:hover { color: var(--accent); text-decoration: underline; }
 .nav-feature, nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
 .directory-page { min-height: 55vh; padding-block: clamp(2rem, 5vw, 4rem); }
@@ -233,6 +237,29 @@ a.profile:hover strong { text-decoration: underline; }
 .film-poster { float: right; width: clamp(5rem, 12vw, 7.5rem); margin: .15rem 0 .5rem 1.25rem; }
 .film-poster img { display: block; width: 100%; height: auto; border-radius: .2rem; background: var(--line); }
 .essay-ending { margin-top: 1.6em; padding-top: 1.6em; border-top: 1px solid var(--line); }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cream: #1d2821;
+  --ink: #f0eee3;
+  --muted: #c3cbbf;
+  --line: #59675a;
+  --forest: #b7d3b8;
+  --accent: #edc387;
+}
+html[data-theme="dark"] body { background: linear-gradient(#19271f, #202b23 42%, #2b2b20 73%, #302b21); }
+html[data-theme="dark"] body.projects-page { background: #202522; }
+html[data-theme="dark"] .site-header { background: #19241e; }
+html[data-theme="dark"] .vines { opacity: .34; }
+html[data-theme="dark"] .hero-feature { background: #27342a; }
+html[data-theme="dark"] .feature-art { background: #234d3b; }
+html[data-theme="dark"] .button { background: #b7d3b8; color: #17271c; }
+html[data-theme="dark"] .button:hover { background: #d4e6d1; }
+html[data-theme="dark"] .rotation-review:hover { background: #473a27; }
+html[data-theme="dark"] .rotation-artwork, html[data-theme="dark"] .album-cover { background: #394a3b; }
+@media print, (forced-colors: active) {
+  html[data-theme="dark"] body, html[data-theme="dark"] body.projects-page { background: Canvas; color: CanvasText; }
+}
 
 @media (max-width: 60rem) {
   .rotation-browse:not([hidden]) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
