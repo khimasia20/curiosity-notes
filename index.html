@@ -6,9 +6,10 @@
   <meta name="description" content="A personal notebook about film, music, and coffee, alongside research projects in empirical finance.">
   <title>Curiosity Notes</title>
   <link rel="canonical" href="https://preetkhimasia.com/">
-  <link rel="stylesheet" href="styles.css?v=25">
+  <link rel="stylesheet" href="styles.css?v=27">
   <script src="vines.js" defer></script>
   <script src="legacy-links.js"></script>
+  <script src="navigation.js?v=1" defer></script>
 </head>
 <body id="top">
   <header class="site-header"><div class="wrap site-header-inner">
@@ -63,22 +64,26 @@
             <h3 id="recent-films-title">Recently watched</h3>
             <button class="rotation-view" type="button" aria-controls="browse-films" aria-expanded="false" hidden></button>
           </div>
-          <p role="status">Recent films couldn’t load. You can still visit the diary below.</p>
+          <p role="status">Recent films load with JavaScript. Visit the diary below to browse them.</p>
           <div class="rotation-skeleton" hidden aria-hidden="true"></div>
           <div class="rotation-carousel" hidden>
             <button class="rotation-arrow" type="button" data-direction="-1" aria-label="Scroll movies left" aria-controls="rotation-films" disabled></button>
             <ol id="rotation-films" aria-label="Recently watched films" tabindex="0"></ol>
             <button class="rotation-arrow" type="button" data-direction="1" aria-label="Scroll movies right" aria-controls="rotation-films" disabled></button>
           </div>
+          <a class="rotation-jump" href="#top-albums-title" hidden>Jump to albums ↓</a>
           <ol class="rotation-browse" id="browse-films" aria-labelledby="recent-films-title" role="list" hidden></ol>
           <a class="rotation-source" href="https://letterboxd.com/khimasia_/diary/">View Letterboxd diary <span aria-hidden="true">↗</span></a>
         </div>
         <div class="rotation-card" data-feed="albums">
           <div class="rotation-row-heading">
-            <h3 id="top-albums-title">Top albums · Last 4 weeks</h3>
+            <div class="rotation-heading-label">
+              <h3 id="top-albums-title" tabindex="-1">Top albums</h3>
+              <span class="rotation-period">Last 4 weeks</span>
+            </div>
             <button class="rotation-view" type="button" aria-controls="browse-albums" aria-expanded="false" hidden></button>
           </div>
-          <p role="status">Top albums couldn’t load. You can still visit the profile below.</p>
+          <p role="status">Top albums load with JavaScript. Visit the profile below to browse them.</p>
           <div class="rotation-skeleton" hidden aria-hidden="true"></div>
           <div class="rotation-carousel" hidden>
             <button class="rotation-arrow" type="button" data-direction="-1" aria-label="Scroll albums left" aria-controls="rotation-albums" disabled></button>
@@ -94,6 +99,6 @@
   </main>
 
   <footer class="wrap site-footer"><a href="#top">Back to top</a></footer>
-  <script src="rotation.js?v=8" defer></script>
+  <script src="rotation.js?v=9" defer></script>
 </body>
 </html>

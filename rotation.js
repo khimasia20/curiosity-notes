@@ -134,6 +134,7 @@ function connectRotationCard(card) {
   const carousel = card.querySelector('.rotation-carousel');
   const browse = card.querySelector('.rotation-browse');
   const toggle = card.querySelector('.rotation-view');
+  const jump = card.querySelector('.rotation-jump');
   const isFilm = card.dataset.feed === 'films';
   const category = isFilm ? 'films' : 'albums';
   const renderCarousel = connectCarousel(carousel);
@@ -142,6 +143,7 @@ function connectRotationCard(card) {
   function showBrowse(show) {
     browse.replaceChildren(...(show ? items.map(item => rotationTile(item, isFilm)) : []));
     browse.hidden = !show;
+    if (jump) jump.hidden = !show;
     carousel.hidden = show || !items.length;
     toggle.hidden = items.length <= 4;
     toggle.setAttribute('aria-expanded', String(show));
