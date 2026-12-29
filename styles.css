@@ -200,6 +200,12 @@ a.profile:hover strong { text-decoration: underline; }
 .project + .project { margin-top: clamp(2rem, 5vw, 3.5rem); }
 .project-byline { margin-top: .8rem; font-size: .925rem; color: var(--muted); }
 .project-summary { max-width: 65ch; margin-top: 1rem; color: var(--muted); }
+.project-abstract { max-width: 65ch; margin-top: 1rem; }
+.project-abstract summary { width: fit-content; min-height: 2.75rem; padding-block: .6rem; color: var(--forest); font-weight: 600; cursor: pointer; }
+.project-abstract summary:hover { color: var(--accent); }
+.project-abstract summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.abstract-content { padding: .25rem 0 .25rem 1rem; border-left: 2px solid var(--line); }
+.abstract-content p + p { margin-top: .75rem; }
 .project-summary h4 { margin: 0 0 .45rem; font-size: 1rem; color: var(--forest); }
 .project-summary p + p { margin-top: .75rem; }
 .project-summary p + h4 { margin-top: 1.4rem; }

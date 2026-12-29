@@ -6,7 +6,7 @@
   <meta name="description" content="Projects from Curiosity Notes.">
   <title>Projects · Curiosity Notes</title>
   <link rel="canonical" href="https://preetkhimasia.com/projects/">
-  <link rel="stylesheet" href="../styles.css?v=25">
+  <link rel="stylesheet" href="../styles.css?v=26">
 </head>
 <body id="top" class="projects-page">
   <header class="site-header"><div class="wrap site-header-inner">
@@ -28,6 +28,13 @@
           <p class="project-byline">Alex Griffa, Preet Khimasia, Shakthi Kannan, and Yusuf Mirasyedi</p>
         </header>
         <p class="project-summary">An analysis of how musical positivity relates to streaming counts across 10,000 tracks.</p>
+        <details class="project-abstract">
+          <summary>Abstract</summary>
+          <div class="abstract-content">
+            <p>We examined 10,000 tracks to see whether happier-sounding songs were associated with more streams after accounting for other audio features and genre. In our refined model, a 0.10 increase in musical positivity was associated with 5.27% higher fitted geometric mean streams.</p>
+            <p>The analysis finds an association, not a cause. Promotion, artist reach and differences in exposure could also affect streams, and the dataset’s provenance limits how broadly the results can be applied.</p>
+          </div>
+        </details>
         <div class="project-links">
           <a class="button" href="https://github.com/khimasia20/what-makes-a-hit-song/blob/main/what_makes_a_hit_song.ipynb">Read analysis <span>(notebook)</span></a>
           <a href="https://github.com/khimasia20/what-makes-a-hit-song">View on GitHub <span aria-hidden="true">↗</span></a>
@@ -40,6 +47,13 @@
           <p class="project-byline">SPY Wheel Research by khimasia20</p>
         </header>
         <p class="project-summary">A comparison of volatility forecasts and simpler rules for selecting trades in a simulated SPY wheel strategy.</p>
+        <details class="project-abstract">
+          <summary>Abstract</summary>
+          <div class="abstract-content">
+            <p>In a SPY wheel, investors sell cash-secured puts and then sell covered calls if they acquire shares. I tested four volatility models against simpler ways of choosing puts over 741 trading sessions from January 2024 to December 2026.</p>
+            <p>XGBoost produced the most accurate five-day volatility forecasts. Its weekly strategy returned 26.52% in the simulation. A simple rule that kept put strikes at least 4% below SPY’s price returned 26.13%.</p>
+          </div>
+        </details>
         <div class="project-links">
           <a class="button" href="spy-wheel-research.pdf" type="application/pdf">Read full paper <span>(PDF)</span></a>
           <a href="https://github.com/khimasia20/spy-wheel-research">View on GitHub <span aria-hidden="true">↗</span></a>
