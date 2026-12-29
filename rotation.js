@@ -70,9 +70,14 @@ function ratingStars(rating) {
 
 function rotationTile(item, isFilm) {
   const row = document.createElement('li');
-  const tile = document.createElement(item.url ? 'a' : 'div');
+  const searchFallback = !isFilm && !item.url;
+  const tile = document.createElement(item.url || searchFallback ? 'a' : 'div');
   tile.className = 'rotation-tile';
   if (item.url) tile.href = item.url;
+  if (searchFallback) {
+    tile.href = `https://open.spotify.com/search/${encodeURIComponent([item.title, item.subtitle].filter(Boolean).join(' '))}`;
+    tile.setAttribute('aria-label', `Search Spotify for ${[item.title, item.subtitle].filter(Boolean).join(' by ')}`);
+  }
 
   const artwork = document.createElement('div');
   artwork.className = 'rotation-artwork';
@@ -106,6 +111,12 @@ function rotationTile(item, isFilm) {
     subtitle.className = 'rotation-meta';
     subtitle.textContent = item.subtitle;
     tile.append(subtitle);
+  }
+  if (searchFallback) {
+    const search = document.createElement('span');
+    search.className = 'rotation-search';
+    search.textContent = 'Search Spotify ↗';
+    tile.append(search);
   }
   row.append(tile);
   if (isFilm && item.reviewUrl) {
