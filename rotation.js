@@ -214,4 +214,7 @@ async function refreshRotation() {
 }
 
 const renderCards = new Map([...rotation.querySelectorAll('[data-feed]')].map(card => [card, connectRotationCard(card)]));
-window.addEventListener('pageshow', refreshRotation);
+refreshRotation();
+window.addEventListener('pageshow', event => {
+  if (event.persisted) refreshRotation();
+});
