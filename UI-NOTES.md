@@ -100,3 +100,22 @@ Status: Proposed / Accepted / Deferred / Shipped
   4. **The new sticky header is heavy on phones, with small links.** It is 94 px tall, about 11% of an 844 px screen, and stays there through long essays. The nav links are 22 px tall. Try giving the links a 44 px hit area while tightening the space around the wordmark, or let the header scroll away on essay pages. **Verify:** at 360 px the nav stays on one row, is easy to tap, and the header is no taller.
   5. **Small finishes.** `/favicon.ico` returns 404 on the home page, so add an icon. Posts lists only title and category; a date and one-line excerpt would help readers choose. Projects uses a slightly grayer background than the other pages; keep it if that's intended for dark mode too.
   Coffee now has a real paragraph on About, which helps the headline's promise. There is still no coffee post. Status: Proposed. Review notes only.
+
+- **Instinct, live UI review by platform (Dec 28, 2026, late evening).** Requested as separate PC and phone reviews. Checked preetkhimasia.com up to commit `15e56c9` in headless Chrome: PC at 1280×800 and 1920×1080, phone emulated at 390×844 and 360×800 (no physical phone). This replaces the single 8.5/10 score from earlier today. The Projects page was rechecked after `15e56c9`; other pages were checked at `4811b12`.
+
+  **PC browser: 9/10**
+  - **Works well:** the hero and both essays sit side by side, and the Current Amusements heading shows on the first screen. The film grid runs five across. Posts now has thumbnails, dates and excerpts. Project pages are shorter to scan with the new expandable abstracts. No sideways overflow at either width, and keyboard focus was easy to see on the homepage.
+  1. **Error copy before a request fails.** With `rotation.js` held back, both feeds read "couldn't load". Use neutral loading text in the HTML and let the script write errors.
+  2. **Post titles lost the display font.** They are now `h2`, but the heading rule in `styles.css` still targets `.post-link h3`. Point it at `h2` if the change wasn't intended.
+  3. **Small finishes:** `/favicon.ico` still returns 404, and there is still no coffee post.
+
+  **Phone browser: 8/10**
+  - **Works well:** the essay cards sit side by side at 390 px and stack cleanly at 360. The nav stays on one row. No sideways overflow. The new Abstract toggles are about 45 px tall and easy to tap.
+  1. **No way past the expanded film grid.** The albums heading sits about 2,090 px below the films heading at 390 px (1,980 px at 360). On PC the gap is about 1,040 px. Add "Jump to albums" while the grid is open.
+  2. **Album "See all 10" still wraps** under its heading and moves left. It lines up on PC.
+  3. **Sticky header takes space:** 94 px tall (about 11% of an 844 px screen; PC is 67 px), with nav links only 22 px tall. Give the links a 44 px hit area and tighten the space around the wordmark.
+  4. **Carousel shows one card and a slice of the next,** between two wide arrow columns. PC shows four.
+  5. **Posts thumbnails are large.** Only one post fits on the first screen. A shorter image or a side-by-side row would show both.
+  6. The PC items above (error copy, post title font, favicon) apply here too.
+
+  **Since the earlier review:** Posts dates and excerpts are done, albums without a direct link now offer "Search Spotify", About has a work and studies subheading, the hero button is gone, and project abstracts fold away. Status: Proposed. Review notes only.
